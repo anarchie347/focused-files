@@ -1,0 +1,62 @@
+{
+  "name": "focused-files",
+  "displayName": "Focused Files",
+  "description": "A second file explorer tab that shows only the files and folders you pick.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "focusedFiles", "title": "Focused Files", "icon": "icon.svg" }
+      ]
+    },
+    "views": {
+      "focusedFiles": [
+        { "id": "focusedFiles.tree", "name": "Focused Files", "icon": "icon.svg" }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "focusedFiles.tree",
+        "contents": "Nothing here yet.\n\nRight-click any file or folder in the normal Explorer and choose \"Add to Focused Files\".\n[Open Explorer](command:workbench.view.explorer)"
+      }
+    ],
+    "commands": [
+      { "command": "focusedFiles.add", "title": "Add to Focused Files" },
+      { "command": "focusedFiles.remove", "title": "Remove from Focused Files", "icon": "$(close)" },
+      { "command": "focusedFiles.refresh", "title": "Refresh Focused Files", "icon": "$(refresh)" },
+      { "command": "focusedFiles.openToSide", "title": "Open to the Side" },
+      { "command": "focusedFiles.reveal", "title": "Reveal in Explorer" },
+      { "command": "focusedFiles.copyPath", "title": "Copy Path" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "focusedFiles.add", "group": "6_copypath@99" }
+      ],
+      "editor/title/context": [
+        { "command": "focusedFiles.add", "group": "2_files@99" }
+      ],
+      "view/title": [
+        { "command": "focusedFiles.refresh", "when": "view == focusedFiles.tree", "group": "navigation" }
+      ],
+      "view/item/context": [
+        { "command": "focusedFiles.remove", "when": "view == focusedFiles.tree && viewItem =~ /^root/", "group": "inline" },
+        { "command": "focusedFiles.openToSide", "when": "view == focusedFiles.tree && viewItem =~ /file$/", "group": "1_open@1" },
+        { "command": "focusedFiles.reveal", "when": "view == focusedFiles.tree && viewItem =~ /(file|folder)$/", "group": "1_open@2" },
+        { "command": "focusedFiles.copyPath", "when": "view == focusedFiles.tree", "group": "2_path@1" },
+        { "command": "focusedFiles.remove", "when": "view == focusedFiles.tree && viewItem =~ /^root/", "group": "3_remove@1" }
+      ],
+      "commandPalette": [
+        { "command": "focusedFiles.remove", "when": "false" },
+        { "command": "focusedFiles.openToSide", "when": "false" },
+        { "command": "focusedFiles.reveal", "when": "false" },
+        { "command": "focusedFiles.copyPath", "when": "false" }
+      ]
+    }
+  }
+}
